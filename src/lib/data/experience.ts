@@ -2,45 +2,41 @@ import type { ExperienceItem } from '#lib/types.js';
 
 export const EXPERIENCE: ExperienceItem[] = [
 	{
-		id: 'jr',
-		dates: '2022 — 2023',
-		role: 'Junior Web Developer',
-		sub: 'Dhaka, BD',
-		company: 'Early Career • Dhaka, BD',
+		id: 'sm-technology',
+		outpostLabel: 'OUTPOST I // PREVIOUS',
+		numeral: 'I',
+		dates: 'Sep 2024 — Dec 2025',
+		duration: '1 yr 4 mos',
+		role: 'Full Stack Developer',
+		sub: 'Full-time • Full-Stack & Back-End Web Development',
+		company: 'SM Technology',
+		location: 'Dhaka, Bangladesh • On-site',
 		stamp: 'PAST ROLE',
+		isCurrent: false,
 		bullets: [
-			'Built responsive React interfaces using Tailwind CSS and modern ES6+ JavaScript.',
-			'Integrated REST API endpoints and crafted reusable form, table, and navigation components.',
-			'Collaborated via Git/GitHub pull requests to maintain consistent code quality.'
+			'Delivered full-stack web applications and robust back-end APIs for production client projects.',
+			'Engineered responsive user interfaces with React, Next.js, TypeScript, and Tailwind CSS.',
+			'Built modular REST services, authentication flows, and database layers using Node.js, Express.js, and MongoDB.'
 		],
-		stack: ['JavaScript', 'React.js', 'Tailwind CSS', 'HTML5/CSS3', 'Git']
+		stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Firebase']
 	},
 	{
-		id: 'fs',
-		dates: '2023 — 2024',
-		role: 'Full-Stack Developer',
-		sub: 'Web & Cloud Systems',
-		company: 'Web & Cloud Systems • Dhaka, BD',
-		stamp: 'PAST ROLE',
-		bullets: [
-			'Delivered full-stack MEARN applications including MediShine, ShinerLux, and Shinefix.',
-			'Implemented Firebase authentication, JWT authorization, and Stripe webhook billing.',
-			'Modeled MongoDB schemas and optimized API payloads for crisp mobile performance.'
-		],
-		stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Stripe']
-	},
-	{
-		id: 'se2',
-		dates: '2024 — PRESENT',
-		role: 'Software Engineer II',
-		sub: 'Enterprise Systems',
-		company: 'Enterprise Systems • Dhaka, BD',
+		id: 'techzu',
+		outpostLabel: 'OUTPOST II // CURRENT',
+		numeral: 'II',
+		dates: 'Jan 2026 — Present',
+		duration: '1 yr 1 mo',
+		role: 'Software Engineer',
+		sub: 'Full-time • Full-Stack Engineering & Cloud Infra',
+		company: 'Techzu',
+		location: 'Singapore • Remote',
 		stamp: 'CURRENT ROLE',
+		isCurrent: true,
 		bullets: [
-			'Architecting scalable MEARN modules and clean RESTful services for enterprise workflows.',
-			'Driving TypeScript adoption, frontend performance tuning, and shared UI standards.',
-			'Optimizing MongoDB aggregation pipelines and mentoring teammates via code reviews.'
+			'Architecting scalable full-stack software systems remotely with a distributed Singapore engineering team.',
+			'Developing clean, maintainable services across modern TypeScript, Svelte/React, NestJS, PostgreSQL, and Prisma stacks.',
+			'Streamlining deployments and container reliability with Docker, Coolify, Git workflows, and CI/CD pipelines.'
 		],
-		stack: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB']
+		stack: ['TypeScript', 'React', 'Svelte', 'NestJS', 'PostgreSQL', 'Prisma', 'Docker', 'Coolify']
 	}
 ];

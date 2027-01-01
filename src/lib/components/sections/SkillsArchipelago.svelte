@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
+	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { TOOL_ICONS } from '#lib/data/icons.js';
 	import {
 		DECORATIVE_FEATURES,
@@ -43,6 +44,8 @@
 		)
 	);
 	const shipPos = $derived(SHIP_SPOTS[activeIsland.id] ?? [290, 294]);
+
+	const totalTools = SKILL_ISLANDS.reduce((sum, isl) => sum + isl.tools.length, 0);
 
 	// 16 radiating portolan rhumb lines centered softly between the islands
 	const RHUMB_CX = 382;
@@ -296,16 +299,13 @@
 
 <section id="skills" class="border-ink border-b py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-		<div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4" {@attach reveal}>
-			<div class="flex items-center gap-3">
-				<h2 class="text-accent font-mono text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
-					// 02 // THE STACK ARCHIPELAGO
-				</h2>
-				<svg width="42" height="14" viewBox="0 0 42 14" class="text-brass hidden sm:block" aria-hidden="true">
-					<use href="#leaf-sprig" />
-				</svg>
-			</div>
-			<div class="flex items-center gap-3">
+		<SectionHeader
+			roman="II"
+			title="The Stack Archipelago"
+			eyebrow="Skills & Runtimes · Interactive Map"
+			side="{SKILL_ISLANDS.length} Islands · {totalTools} Tools"
+		>
+			{#snippet controls()}
 				<button
 					type="button"
 					class="border-strong text-muted hover:text-ink hover:bg-surface-2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors"
@@ -320,11 +320,8 @@
 					></span>
 					<span>{autoSailing ? 'Sailing…' : 'Auto-Sail'}</span>
 				</button>
-				<span class="text-muted hidden font-mono text-[11px] tracking-wider uppercase sm:inline">
-					[ INTERACTIVE ARCHIPELAGO ]
-				</span>
-			</div>
-		</div>
+			{/snippet}
+		</SectionHeader>
 
 		<div class="reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6" {@attach reveal}>
 			<!-- Left: Borderless Transparent Archipelago Map Floating Directly on Parchment -->

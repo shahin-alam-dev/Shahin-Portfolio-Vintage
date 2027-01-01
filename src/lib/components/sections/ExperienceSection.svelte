@@ -1,93 +1,121 @@
 <script lang="ts">
+	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { EXPERIENCE } from '#lib/data/experience.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
 	import { reveal } from '#lib/utils/actions.js';
 
-	const exp = $derived(EXPERIENCE[atlas.activeExpIdx]);
-	const dropX = $derived([166, 500, 833][atlas.activeExpIdx] ?? 833);
+	const exp = $derived(EXPERIENCE[atlas.activeExpIdx] ?? EXPERIENCE[EXPERIENCE.length - 1]);
+	const dropX = $derived([250, 750][atlas.activeExpIdx] ?? 750);
 </script>
 
 <section id="experience" class="border-ink border-b py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-		<div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4" {@attach reveal}>
-			<div class="flex items-center gap-3">
-				<h2 class="text-accent font-mono text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
-					// 04 // EXPERIENCE
-				</h2>
-				<svg width="42" height="14" viewBox="0 0 42 14" class="text-brass hidden sm:block" aria-hidden="true">
-					<use href="#leaf-sprig" />
-				</svg>
-			</div>
-			<span class="text-muted font-mono text-[11px] tracking-wider uppercase">
-				[ EXPEDITION ROUTE • 2022 — PRESENT ]
-			</span>
-		</div>
+		<SectionHeader
+			roman="IV"
+			title="Experience"
+			eyebrow="Career Route · Sep 2024 — Present"
+			side="{EXPERIENCE.length} Expedition Stations"
+		/>
 
 		<div class="reveal" {@attach reveal}>
-			<!-- Desktop Horizontal Winding S-Curve Route -->
-			<div class="relative hidden pt-4 pb-6 md:block">
-				<svg viewBox="0 0 1000 130" class="block h-32 w-full overflow-visible" aria-hidden="true">
+			<!-- Desktop Horizontal Winding Route (2 Compass Waypoints — Zero Text Overlap) -->
+			<div class="relative hidden pb-8 md:block">
+				<!-- Pure S-curve route aligned right behind the 2 compass circles (y = 34) -->
+				<svg
+					viewBox="0 0 1000 132"
+					class="pointer-events-none block h-[132px] w-full overflow-visible"
+					aria-hidden="true"
+				>
 					<path
 						class="ink-draw-path"
-						d="M 40 66 C 180 20, 320 112, 500 66 C 680 20, 820 112, 960 66"
+						d="M 80 42 C 160 22, 200 34, 250 34 C 380 34, 620 56, 750 34 C 810 24, 860 44, 920 34"
 						fill="none"
 						stroke="var(--border-strong)"
 						stroke-width="2"
 						stroke-dasharray="6 6"
+						stroke-linecap="round"
 					/>
 					<line
 						x1={dropX}
-						y1="74"
+						y1="132"
 						x2={dropX}
-						y2="152"
+						y2="168"
 						stroke="var(--accent)"
 						stroke-width="1.6"
 						stroke-dasharray="4 4"
 					/>
 				</svg>
-				<div class="pointer-events-none absolute inset-x-0 top-0 grid h-32 grid-cols-3">
+
+				<div class="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-2">
 					{#each EXPERIENCE as item, idx (item.id)}
 						{const active = $derived(idx === atlas.activeExpIdx)}
-						<div class="pointer-events-auto flex flex-col items-center justify-center">
+						<div class="pointer-events-auto flex flex-col items-center">
 							<button
 								type="button"
 								class="group flex flex-col items-center focus:outline-none"
 								onclick={() => (atlas.activeExpIdx = idx)}
 							>
-								<span
-									class="bg-surface flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all {active
-										? 'scale-110 shadow-md'
-										: 'border-strong hover:border-accent'}"
-									style={active
-										? 'border-color: var(--accent); box-shadow: 0 0 0 3px var(--brass-tint);'
-										: ''}
-								>
-									<svg
-										width="20"
-										height="20"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke={active ? 'var(--accent)' : 'var(--brass)'}
-										stroke-width="1.6"
-										aria-hidden="true"
+								<span class="relative mt-[10px] flex h-12 w-12 items-center justify-center">
+									{#if item.isCurrent}
+										<span
+											class="beacon-ring absolute inset-0 rounded-full"
+											style="background-color: var(--accent); opacity: 0.4;"
+											aria-hidden="true"
+										></span>
+									{/if}
+									<span
+										class={[
+											'relative flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all',
+											active
+												? 'scale-110 shadow-md'
+												: 'bg-surface border-strong hover:border-accent'
+										]}
+										style={active
+											? item.isCurrent
+												? 'background-color: var(--accent); border-color: var(--brass-bright); box-shadow: 0 0 0 4px var(--brass-tint);'
+												: 'background-color: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px var(--brass-tint);'
+											: ''}
 									>
-										<circle cx="12" cy="12" r="9" />
-										<polygon
-											points="12,5 14.5,12 12,19 9.5,12"
-											fill={active ? 'var(--accent)' : 'var(--brass)'}
-											fill-opacity="0.35"
-										/>
-									</svg>
+										<svg
+											width="21"
+											height="21"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke={active
+												? item.isCurrent
+													? 'var(--accent-ink)'
+													: 'var(--accent)'
+												: 'var(--brass)'}
+											stroke-width="1.6"
+											aria-hidden="true"
+										>
+											<circle cx="12" cy="12" r="9" />
+											<polygon
+												points="12,5 14.5,12 12,19 9.5,12"
+												fill={active
+													? item.isCurrent
+														? 'var(--accent-ink)'
+														: 'var(--accent)'
+													: 'var(--brass)'}
+												fill-opacity="0.35"
+											/>
+										</svg>
+									</span>
 								</span>
-								<span
-									class="mt-2 font-mono text-[10px] tracking-wider uppercase {active
-										? 'text-accent font-semibold'
-										: 'text-muted'}"
-								>
+
+								<!-- Labels cleanly below the line: Company > Role > Date -->
+								<span class="text-muted-soft mt-3 font-mono text-[9.5px] tracking-wider uppercase">
 									{item.dates}
 								</span>
-								<span class="text-ink mt-0.5 font-serif text-sm font-bold">{item.role}</span>
-								<span class="text-muted-soft font-mono text-[9.5px]">{item.sub}</span>
+								<span class="text-ink mt-0.5 font-serif text-lg font-semibold">{item.company}</span>
+								<span
+									class={[
+										'font-mono text-[11px] font-medium transition-colors',
+										active ? 'text-accent' : 'text-muted'
+									]}
+								>
+									{item.role}
+								</span>
 							</button>
 						</div>
 					{/each}
@@ -105,24 +133,38 @@
 							: 'border-ink text-muted bg-surface'}"
 						onclick={() => (atlas.activeExpIdx = idx)}
 					>
-						<span>{item.role}</span>
+						<span class="inline-flex items-center gap-1.5">
+							{#if item.isCurrent}
+								<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+							{/if}
+							{item.company}
+						</span>
 						<span>{item.dates}</span>
 					</button>
 				{/each}
 			</div>
 
-			<!-- Detail Ledger Card -->
+			<!-- Classic Single Detail Ledger Card -->
 			<div class="antique-card rounded-sm p-6 sm:p-9">
 				<div class="border-soft flex flex-wrap items-start justify-between gap-4 border-b pb-4">
 					<div>
-						<h3 class="text-ink font-serif text-2xl font-bold sm:text-3xl">{exp.role}</h3>
-						<p class="text-muted mt-1.5 font-mono text-xs tracking-wider uppercase">
-							{exp.company} • {exp.dates}
+						<h3 class="text-ink font-serif text-2xl font-semibold sm:text-3xl">{exp.company}</h3>
+						<p class="mt-1.5 font-mono text-xs tracking-wider uppercase">
+							<span class="text-accent font-semibold">{exp.role}</span>
+							<span class="text-muted-soft">
+								{' '}• {exp.location} • {exp.dates}{exp.duration ? ` (${exp.duration})` : ''}
+							</span>
 						</p>
 					</div>
 					<span
-						class="stamp-badge text-accent shrink-0 -rotate-3 px-2.5 py-1 font-mono text-[10px] font-semibold"
+						class={[
+							'stamp-badge shrink-0 -rotate-3 px-2.5 py-1 font-mono text-[10px] font-semibold',
+							exp.isCurrent ? 'text-accent' : 'text-muted'
+						]}
 					>
+						{#if exp.isCurrent}
+							<span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-600 align-middle"></span>
+						{/if}
 						{exp.stamp}
 					</span>
 				</div>

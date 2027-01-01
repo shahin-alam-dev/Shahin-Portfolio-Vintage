@@ -79,11 +79,16 @@ export interface ProjectItem {
 
 export interface ExperienceItem {
 	id: string;
+	outpostLabel: string;
+	numeral: string;
 	dates: string;
+	duration?: string;
 	role: string;
 	sub: string;
 	company: string;
+	location: string;
 	stamp: string;
+	isCurrent?: boolean;
 	bullets: string[];
 	stack: string[];
 }

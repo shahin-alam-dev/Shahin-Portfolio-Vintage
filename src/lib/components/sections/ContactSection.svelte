@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { PROFILE } from '#lib/data/profile.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
 	import { reveal } from '#lib/utils/actions.js';
@@ -37,19 +38,12 @@
 
 <section id="contact" class="py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-		<div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4" {@attach reveal}>
-			<div class="flex items-center gap-3">
-				<h2 class="text-accent font-mono text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
-					// 07 // CONTACT
-				</h2>
-				<svg width="42" height="14" viewBox="0 0 42 14" class="text-brass hidden sm:block" aria-hidden="true">
-					<use href="#leaf-sprig" />
-				</svg>
-			</div>
-			<span class="text-muted font-mono text-[11px] tracking-wider uppercase">
-				[ AIR MAIL • NARAYANGANJ POST ]
-			</span>
-		</div>
+		<SectionHeader
+			roman="VII"
+			title="Contact"
+			eyebrow="Air Mail Post · Narayanganj, UTC+6"
+			side="Open for Roles"
+		/>
 
 		<div class="antique-card reveal mx-auto max-w-5xl overflow-hidden rounded-sm" {@attach reveal}>
 			<div class="grid grid-cols-1 divide-y divide-stone-500/25 lg:grid-cols-2 lg:divide-x lg:divide-y-0">

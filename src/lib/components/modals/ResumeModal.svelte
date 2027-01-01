@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { EXPERIENCE } from '#lib/data/experience.js';
 	import { PROFILE } from '#lib/data/profile.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
 </script>
@@ -96,15 +97,11 @@
 					<h3 class="text-ink mb-1.5 font-mono text-[11px] font-semibold tracking-widest uppercase">
 						Experience
 					</h3>
-					<p>
-						<strong class="text-ink">Software Engineer II</strong> (2024 — PRESENT) • Enterprise
-						Systems, Dhaka, BD
-					</p>
-					<p>
-						<strong class="text-ink">Full-Stack Developer</strong> (2023 — 2024) • Web &amp; Cloud
-						Systems, Dhaka, BD
-					</p>
-					<p><strong class="text-ink">Junior Web Developer</strong> (2022 — 2023) • Dhaka, BD</p>
+					{#each [...EXPERIENCE].reverse() as exp (exp.id)}
+						<p>
+							<strong class="text-ink">{exp.role}</strong> ({exp.dates}) • {exp.company}, {exp.location}
+						</p>
+					{/each}
 				</div>
 			</div>
 		</div>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { ACTIVITY_DATA, MONTHS } from '#lib/data/activity.js';
 	import { PROFILE } from '#lib/data/profile.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
@@ -71,19 +72,13 @@
 
 <section id="activity" class="border-ink border-b py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-		<div class="reveal mb-10 flex flex-wrap items-center justify-between gap-4" {@attach reveal}>
-			<div class="flex items-center gap-3">
-				<h2 class="text-accent font-mono text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
-					// 05 // ACTIVITY
-				</h2>
-				<svg width="42" height="14" viewBox="0 0 42 14" class="text-brass hidden sm:block" aria-hidden="true">
-					<use href="#leaf-sprig" />
-				</svg>
-			</div>
-			<div class="flex items-center gap-3">
-				<span class="text-muted hidden font-mono text-[11px] tracking-wider uppercase sm:inline">
-					[ ANNUAL ASTROLABE • {atlas.activeYear} ]
-				</span>
+		<SectionHeader
+			roman="V"
+			title="Activity Astrolabe"
+			eyebrow="GitHub Cadence · Survey {atlas.activeYear}"
+			side="52 Weeks Surveyed"
+		>
+			{#snippet controls()}
 				<div
 					class="border-strong bg-surface-2 inline-flex rounded-full border p-0.5"
 					role="group"
@@ -100,8 +95,8 @@
 						>
 					{/each}
 				</div>
-			</div>
-		</div>
+			{/snippet}
+		</SectionHeader>
 
 		<div class="reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10" {@attach reveal}>
 			<!-- Left: Circular Astrolabe Radial SVG Dial -->

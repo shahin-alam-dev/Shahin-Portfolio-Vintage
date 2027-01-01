@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { ENDORSEMENTS } from '#lib/data/endorsements.js';
 	import { LANDMARK_SVGS } from '#lib/data/icons.js';
 	import { PROFILE } from '#lib/data/profile.js';
@@ -32,24 +33,12 @@
 
 <section id="endorsements" class="border-ink border-b py-20 sm:py-24">
 	<div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-		<div class="reveal mb-8 flex flex-wrap items-end justify-between gap-4" {@attach reveal}>
-			<div>
-				<div class="flex items-center gap-3">
-					<h2 class="text-accent font-mono text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
-						// 06 // EXPEDITION ROUTE WAYPOINTS
-					</h2>
-					<svg width="42" height="14" viewBox="0 0 42 14" class="text-brass hidden sm:block" aria-hidden="true">
-						<use href="#leaf-sprig" />
-					</svg>
-				</div>
-				<p class="text-muted mt-1.5 font-mono text-[10.5px] tracking-[0.12em] uppercase">
-					Endorsements &amp; letters of commendation along the expedition trail
-				</p>
-			</div>
-			<span class="text-muted font-mono text-[11px] tracking-wider uppercase">
-				[ FIELD DISPATCHES // VERIFIED ]
-			</span>
-		</div>
+		<SectionHeader
+			roman="VI"
+			title="Endorsements"
+			eyebrow="Field Dispatches · Peer Reviews"
+			side="Letters of Commendation"
+		/>
 
 		<div class="reveal" {@attach reveal}>
 			<!-- Desktop Winding Expedition Trail & Camp Landmarks -->

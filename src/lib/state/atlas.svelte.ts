@@ -19,7 +19,7 @@ class AtlasStore {
 	activeSectionId = $state('base-camp');
 	activeIslandId = $state('frontend');
 	activeProjectIdx = $state(0);
-	activeExpIdx = $state(2);
+	activeExpIdx = $state(1);
 	activeEndorseIdx = $state(0);
 	activeYear = $state(2026);
 	reducedMotion = $state(false);
