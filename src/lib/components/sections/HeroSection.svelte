@@ -4,8 +4,16 @@
 	import { atlas } from '#lib/state/atlas.svelte.js';
 </script>
 
-<section id="base-camp" class="border-ink relative flex min-h-[94vh] items-center overflow-hidden border-b">
+<section
+	id="base-camp"
+	class={[
+		'border-ink relative flex min-h-[94vh] items-center overflow-hidden border-b',
+		{ 'hero-ready': atlas.preloaderDone }
+	]}
+>
 	<div class="mx-auto w-full max-w-7xl px-5 pt-20 pb-12 sm:px-8 sm:py-16 lg:px-10">
+		<!-- Signature One-Shot Brass Drafting Survey Crosshair Sweep -->
+		<span class="hero-survey-sweep" aria-hidden="true"></span>
 		<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-4">
 			<!-- Left Column: Vintage Explorer Nameplate, Role Commission & Animated Social Seals -->
 			<div class="relative z-10 space-y-5 lg:col-span-5">
@@ -44,16 +52,17 @@
 					</span>
 				</div>
 
-				<!-- Prominent Nameplate -->
-				<div class="hero-stagger" style="animation-delay: 140ms;">
+				<!-- Prominent Nameplate (Copperplate Ink-Wipe Reveal) -->
+				<div>
 					<span
-						class="mb-1 block font-mono text-[10.5px] tracking-[0.2em] uppercase"
-						style="color: var(--eyebrow-brass);"
+						class="hero-ink-wipe mb-1 block font-mono text-[10.5px] tracking-[0.2em] uppercase"
+						style="color: var(--eyebrow-brass); animation-delay: 80ms;"
 					>
 						Cartographer of Full-Stack Systems
 					</span>
 					<h1
-						class="text-ink font-serif text-[3.1rem] leading-[0.98] font-semibold tracking-tight sm:text-[4rem] xl:text-[4.55rem]"
+						class="hero-ink-wipe text-ink font-serif text-[3.1rem] leading-[0.98] font-semibold tracking-tight sm:text-[4rem] xl:text-[4.55rem]"
+						style="animation-delay: 160ms;"
 					>
 						{PROFILE.name}
 					</h1>
@@ -77,10 +86,10 @@
 					</div>
 				</div>
 
-				<!-- Highlighted Role & Current Company Commission Plate -->
+				<!-- Highlighted Role & Current Company Commission Plate (Brass Stamp Thud) -->
 				<div
-					class="hero-stagger inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-sm border px-3.5 py-2"
-					style="background-color: var(--brass-tint); border-color: var(--border-strong); animation-delay: 230ms;"
+					class="hero-stamp-thud inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-sm border px-3.5 py-2"
+					style="background-color: var(--brass-tint); border-color: var(--border-strong); animation-delay: 420ms;"
 				>
 					<span class="text-accent font-mono text-xs font-semibold tracking-[0.08em] uppercase sm:text-[13px]">
 						{PROFILE.role}
@@ -99,10 +108,10 @@
 					</span>
 				</div>
 
-				<!-- Personal Bio Quote Strip -->
+				<!-- Personal Bio -->
 				<p
-					class="hero-stagger text-muted max-w-lg border-l-2 pl-4 text-[15.5px] leading-relaxed sm:text-[16.5px]"
-					style="border-color: var(--brass); animation-delay: 320ms;"
+					class="hero-stagger text-muted max-w-lg text-[15.5px] leading-relaxed sm:text-[16.5px]"
+					style="animation-delay: 320ms;"
 				>
 					A software engineer with 2+ years of experience building full-stack web applications.
 					Currently, I'm working on an ERP project where I also handle clients directly,
@@ -203,35 +212,28 @@
 					</div>
 				</div>
 
-				<!-- Footer Meta Strip with Quick Copy Email & Stack Map Link -->
+				<!-- Footer Meta Strip with Quick Copy Email -->
 				<div
-					class="hero-stagger border-soft text-muted-soft flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t pt-4 font-mono text-[10px] tracking-[0.14em] uppercase"
+					class="hero-stagger border-soft text-muted flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4 font-mono text-xs tracking-[0.06em] uppercase"
 					style="animation-delay: 500ms;"
 				>
 					<span>2+ Years Experience</span>
 					<span class="text-brass">•</span>
 					<button
 						type="button"
-						class="text-muted hover:text-accent underline decoration-dotted underline-offset-4 transition-colors"
+						class="text-ink hover:text-accent normal-case underline decoration-dotted underline-offset-4 transition-colors"
 						onclick={() => atlas.copyEmail()}
 					>
 						{atlas.emailCopied ? 'Copied ✓' : PROFILE.email}
 					</button>
-					<span class="text-brass">•</span>
-					<a
-						href="#skills"
-						class="text-accent hover:opacity-80"
-						onclick={(e) => {
-							e.preventDefault();
-							atlas.scrollToSection('skills');
-						}}>Explore Map ↓</a
-					>
 				</div>
 			</div>
 
 			<!-- Right Column: Engraved Copperplate Bangladesh Atlas Map -->
 			<div class="relative flex justify-center lg:col-span-7 lg:justify-end">
-				<BangladeshAtlas />
+				<div class="hero-map-reveal flex w-full justify-center lg:justify-end">
+					<BangladeshAtlas />
+				</div>
 			</div>
 		</div>
 	</div>

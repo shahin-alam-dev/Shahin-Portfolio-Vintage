@@ -100,7 +100,7 @@
 			side="Open for Roles"
 		/>
 
-		<div class="antique-card reveal mx-auto max-w-5xl overflow-hidden rounded-sm" {@attach reveal}>
+		<div class="antique-card reveal reveal-postcard mx-auto max-w-5xl overflow-hidden rounded-sm" {@attach reveal}>
 			<div class="grid grid-cols-1 divide-y divide-stone-500/25 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
 				<!-- Left Half: Ruled Correspondence Form -->
 				<div class="relative p-7 sm:p-10 lg:p-12">
@@ -250,7 +250,7 @@
 				<div class="relative flex flex-col justify-between p-7 sm:p-10 lg:p-12">
 					<div class="relative mb-8 flex items-start justify-end">
 						<svg
-							class="text-muted-soft pointer-events-none absolute top-4 right-14 h-16 w-36 opacity-60"
+							class="postcard-postmark text-muted-soft pointer-events-none absolute top-4 right-14 h-16 w-36 opacity-60"
 							viewBox="0 0 150 64"
 							fill="none"
 							aria-hidden="true"
@@ -264,7 +264,7 @@
 							<text x="110" y="36" text-anchor="middle" font-family="'IBM Plex Mono'" font-size="5.8" fill="currentColor">{postmarkDate}</text>
 						</svg>
 
-						<div class="postage-stamp relative z-10 flex h-24 w-20 items-center justify-center p-1.5">
+						<div class="postage-stamp postcard-stamp-thump relative z-10 flex h-24 w-20 items-center justify-center p-1.5">
 							<div class="border-strong bg-surface flex h-full w-full flex-col items-center justify-center border">
 								<span class="text-brass font-mono text-[7px] tracking-widest uppercase">AIR MAIL</span>
 								<div class="border-brass my-1 flex h-10 w-10 items-center justify-center rounded-full border">

@@ -24,7 +24,8 @@ class AtlasStore {
 	activeYear = $state(2026);
 	reducedMotion = $state(false);
 
-	// Modals
+	// Modals & Intro State
+	preloaderDone = $state(false);
 	cmdkOpen = $state(false);
 	archModalProjectIdx = $state<number | null>(null);
 	dispatchModalOpen = $state(false);

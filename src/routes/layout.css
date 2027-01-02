@@ -723,19 +723,157 @@ body {
 	pointer-events: none;
 }
 
+/* Top Brass Latitude Scroll Progress Hairline */
+.scroll-progress-track {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2.5px;
+	z-index: 45;
+	pointer-events: none;
+	background-color: transparent;
+}
+.scroll-progress-fill {
+	height: 100%;
+	width: 100%;
+	transform-origin: left center;
+	background: linear-gradient(to right, var(--accent), var(--brass-bright));
+	will-change: transform;
+}
+
 /* ==========================================================================
-   7. SECTION 02: STACK ARCHIPELAGO & REVEAL ANIMATIONS
+   7. SECTION 02: STACK ARCHIPELAGO & SIGNATURE CARTOGRAPHIC REVEALS
    ========================================================================== */
+@keyframes scrollMapUnfurl {
+	0% {
+		opacity: 0.25;
+		clip-path: inset(0 0 100% 0);
+		transform: translateY(16px);
+	}
+	86% {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+		transform: translateY(0);
+	}
+	100% {
+		opacity: 1;
+		clip-path: none;
+		transform: none;
+	}
+}
+@keyframes bookSpineUnfold {
+	0% {
+		opacity: 0.2;
+		clip-path: inset(0 46% 0 46%);
+		transform: perspective(1400px) rotateX(4.5deg) scale(0.96);
+	}
+	86% {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+		transform: perspective(1400px) rotateX(0deg) scale(1);
+	}
+	100% {
+		opacity: 1;
+		clip-path: none;
+		transform: none;
+	}
+}
+@keyframes postcardDeliver {
+	0% {
+		opacity: 0;
+		transform: translateX(58px) translateY(20px) rotate(2.8deg) scale(0.96);
+	}
+	72% {
+		opacity: 1;
+		transform: translateX(-6px) translateY(-2px) rotate(-0.4deg) scale(1.005);
+	}
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes postageStampThump {
+	0% {
+		opacity: 0;
+		transform: scale(1.9) rotate(-20deg) translate(-12px, -16px);
+	}
+	62% {
+		opacity: 1;
+		transform: scale(0.92) rotate(3deg);
+	}
+	82% {
+		transform: scale(1.04) rotate(-1deg);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1) rotate(0deg);
+	}
+}
+@keyframes postmarkIn {
+	0% {
+		opacity: 0;
+		clip-path: inset(0 0 0 100%);
+	}
+	100% {
+		opacity: 0.6;
+		clip-path: inset(0 0 0 0);
+	}
+}
+
 .reveal {
 	opacity: 0;
-	transform: translateY(16px);
+	transform: translateY(28px);
 	transition:
-		opacity 0.55s ease,
-		transform 0.55s ease;
+		opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: opacity, transform;
 }
 .reveal.visible {
 	opacity: 1;
-	transform: translateY(0);
+	transform: none;
+	will-change: auto;
+}
+
+/* Rolled-scroll unfurl for Skills Archipelago & Activity Astrolabe */
+.reveal-unfurl {
+	opacity: 0;
+	clip-path: inset(0 0 100% 0);
+	transition: none;
+}
+.reveal-unfurl.visible {
+	animation: scrollMapUnfurl 0.98s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Center-spine book unfolding for Selected Projects leather journal */
+.reveal-book {
+	opacity: 0;
+	clip-path: inset(0 46% 0 46%);
+	transition: none;
+}
+.reveal-book.visible {
+	animation: bookSpineUnfold 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Air-mail chute delivery + rubber-stamp thump for Contact Postcard */
+.reveal-postcard {
+	opacity: 0;
+	transition: none;
+}
+.reveal-postcard.visible {
+	animation: postcardDeliver 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal-postcard .postcard-stamp-thump {
+	opacity: 0;
+}
+.reveal-postcard.visible .postcard-stamp-thump {
+	animation: postageStampThump 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+.reveal-postcard .postcard-postmark {
+	opacity: 0;
+}
+.reveal-postcard.visible .postcard-postmark {
+	animation: postmarkIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
 }
 
 .ink-draw-path {
@@ -1558,17 +1696,104 @@ body {
 	color: var(--muted);
 }
 
+/* Choreographed Copperplate Press Header Reveal (transition-based so hover still glides) */
+.section-hdr-strip::before {
+	transition: opacity 0.95s ease 0.12s;
+}
+.section-hdr-strip:not(.visible)::before {
+	opacity: 0;
+}
+.section-hdr-strip::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 1px;
+	background: linear-gradient(to right, var(--brass), var(--border-strong), transparent);
+	transform-origin: left center;
+	transform: scaleX(0);
+	transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+	pointer-events: none;
+}
+.section-hdr-strip.visible::after {
+	transform: scaleX(1);
+}
+.section-hdr-strip .ghost-roman {
+	transform-origin: center center;
+	transition:
+		-webkit-text-stroke-color 0.32s ease,
+		opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.86s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-hdr-strip:not(.visible) .ghost-roman {
+	opacity: 0;
+	transform: translateX(-28px) rotate(-12deg) scale(0.92);
+}
+.section-hdr-strip .hdr-title {
+	clip-path: inset(-12% -6% -12% 0);
+	transition:
+		clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+		opacity 0.55s ease 0.12s;
+}
+.section-hdr-strip:not(.visible) .hdr-title {
+	opacity: 0.15;
+	clip-path: inset(-12% 100% -12% 0);
+}
+.section-hdr-strip .hdr-eyebrow {
+	transition:
+		opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+		transform 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.section-hdr-strip:not(.visible) .hdr-eyebrow {
+	opacity: 0;
+	transform: translateY(8px);
+}
+.section-hdr-strip .hdr-side {
+	transition:
+		opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+		transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+.section-hdr-strip:not(.visible) .hdr-side {
+	opacity: 0;
+	transform: translateX(18px);
+}
+
 /* ==========================================================================
-   11. HERO ENTRANCE, SHIMMER CTA & SOCIAL SEAL ANIMATIONS
+   11. HERO ENTRANCE: SURVEY SWEEP, INK-WIPE, STAMP THUD & SPYGLASS IRIS
    ========================================================================== */
 @keyframes heroInkRise {
 	from {
 		opacity: 0;
-		transform: translateY(14px);
+		transform: translateY(18px);
 	}
 	to {
 		opacity: 1;
 		transform: translateY(0);
+	}
+}
+@keyframes heroInkWipe {
+	0% {
+		opacity: 0.15;
+		clip-path: inset(-12% 100% -12% 0);
+	}
+	100% {
+		opacity: 1;
+		clip-path: inset(-12% -4% -12% 0);
+	}
+}
+@keyframes heroStampThud {
+	0% {
+		opacity: 0;
+		transform: scale(1.16) rotate(-2deg) translateY(-8px);
+	}
+	60% {
+		opacity: 1;
+		transform: scale(0.97) rotate(0.4deg) translateY(1px);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1) rotate(0deg) translateY(0);
 	}
 }
 @keyframes heroRuleDraw {
@@ -1581,6 +1806,42 @@ body {
 		opacity: 1;
 	}
 }
+@keyframes heroSpyglassIris {
+	0% {
+		opacity: 0;
+		clip-path: circle(5% at 54% 48%);
+		transform: scale(1.07);
+	}
+	25% {
+		opacity: 1;
+	}
+	90% {
+		clip-path: circle(90% at 50% 50%);
+		transform: scale(1);
+	}
+	100% {
+		opacity: 1;
+		clip-path: none;
+		transform: none;
+	}
+}
+@keyframes heroSurveySweep {
+	0% {
+		opacity: 0;
+		transform: translateY(0) scaleX(0.35);
+	}
+	18% {
+		opacity: 0.72;
+		transform: translateY(12vh) scaleX(1);
+	}
+	78% {
+		opacity: 0.35;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(82vh) scaleX(0.85);
+	}
+}
 @keyframes compassGentleSway {
 	0%,
 	100% {
@@ -1591,14 +1852,64 @@ body {
 	}
 }
 
+.hero-survey-sweep {
+	position: absolute;
+	top: 0;
+	left: 4%;
+	right: 4%;
+	height: 1px;
+	pointer-events: none;
+	z-index: 20;
+	opacity: 0;
+	background: linear-gradient(
+		to right,
+		transparent,
+		var(--brass-bright) 22%,
+		var(--accent) 50%,
+		var(--brass-bright) 78%,
+		transparent
+	);
+	box-shadow: 0 0 12px var(--brass-tint);
+	animation: heroSurveySweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-play-state: paused;
+}
+
 .hero-stagger {
 	opacity: 0;
-	animation: heroInkRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation: heroInkRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-play-state: paused;
+}
+.hero-ink-wipe {
+	opacity: 0;
+	clip-path: inset(-12% 100% -12% 0);
+	animation: heroInkWipe 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-play-state: paused;
+}
+.hero-stamp-thud {
+	opacity: 0;
+	transform-origin: left center;
+	animation: heroStampThud 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-play-state: paused;
 }
 .hero-rule-anim {
 	transform-origin: left center;
 	transform: scaleX(0);
-	animation: heroRuleDraw 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation: heroRuleDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-play-state: paused;
+}
+.hero-map-reveal {
+	opacity: 0;
+	clip-path: circle(5% at 54% 48%);
+	animation: heroSpyglassIris 1.2s cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+	animation-play-state: paused;
+}
+.hero-ready .hero-survey-sweep,
+.hero-ready .hero-stagger,
+.hero-ready .hero-ink-wipe,
+.hero-ready .hero-stamp-thud,
+.hero-ready .hero-rule-anim,
+.hero-ready .hero-map-reveal {
+	animation-play-state: running;
 }
 .hero-compass-sway {
 	animation: compassGentleSway 4.8s ease-in-out infinite;
@@ -1804,9 +2115,19 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero-stagger {
+	.hero-stagger,
+	.hero-ink-wipe,
+	.hero-stamp-thud,
+	.hero-map-reveal,
+	.postcard-stamp-thump,
+	.postcard-postmark {
 		opacity: 1 !important;
+		clip-path: none !important;
+		transform: none !important;
 		animation: none !important;
+	}
+	.hero-survey-sweep {
+		display: none !important;
 	}
 	.hero-rule-anim {
 		transform: scaleX(1) !important;
@@ -1814,6 +2135,29 @@ body {
 	}
 	.hero-compass-sway {
 		animation: none !important;
+	}
+	.section-hdr-strip::after {
+		transform: scaleX(1) !important;
+	}
+	.section-hdr-strip .ghost-roman,
+	.section-hdr-strip .hdr-title,
+	.section-hdr-strip .hdr-eyebrow,
+	.section-hdr-strip .hdr-side {
+		opacity: 1 !important;
+		clip-path: none !important;
+		transform: none !important;
+	}
+	.reveal,
+	.reveal-unfurl,
+	.reveal-book,
+	.reveal-postcard {
+		opacity: 1 !important;
+		clip-path: none !important;
+		transform: none !important;
+		animation: none !important;
+	}
+	.scroll-progress-track {
+		display: none !important;
 	}
 }
 

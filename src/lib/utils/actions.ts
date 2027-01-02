@@ -20,7 +20,10 @@ export function reveal(node: HTMLElement) {
 		}
 	}
 
+	let triggered = false;
 	const trigger = () => {
+		if (triggered) return;
+		triggered = true;
 		node.classList.add('visible');
 		if (reduced) return;
 		for (const path of inkPaths) {
@@ -36,25 +39,49 @@ export function reveal(node: HTMLElement) {
 		}
 	};
 
-	if (reduced) {
+	if (reduced || typeof window === 'undefined') {
 		trigger();
 		return;
 	}
 
-	const obs = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (entry.isIntersecting) {
-					trigger();
-					obs.unobserve(node);
-				}
-			}
-		},
-		{ threshold: 0.1 }
-	);
-
-	obs.observe(node);
-	return () => {
-		obs.disconnect();
+	// Use layout-based viewport check (immune to clip-path: inset(...) zero-paint clipping in IntersectionObserver)
+	let rafId = 0;
+	const cleanup = () => {
+		if (rafId) {
+			cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		window.removeEventListener('scroll', schedule);
+		window.removeEventListener('resize', schedule);
+		window.removeEventListener('hashchange', schedule);
 	};
+
+	const check = () => {
+		rafId = 0;
+		if (triggered) {
+			cleanup();
+			return;
+		}
+		const rect = node.getBoundingClientRect();
+		const vh = window.innerHeight || document.documentElement.clientHeight;
+		if (rect.top < vh - 32 && rect.bottom > 0) {
+			trigger();
+			cleanup();
+		}
+	};
+
+	const schedule = () => {
+		if (!rafId && !triggered) {
+			rafId = requestAnimationFrame(check);
+		}
+	};
+
+	window.addEventListener('scroll', schedule, { passive: true });
+	window.addEventListener('resize', schedule, { passive: true });
+	window.addEventListener('hashchange', schedule, { passive: true });
+
+	// Initial check for elements already inside the viewport on load / reload
+	requestAnimationFrame(check);
+
+	return cleanup;
 }

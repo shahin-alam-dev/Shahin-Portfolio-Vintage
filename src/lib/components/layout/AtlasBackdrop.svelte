@@ -3,14 +3,17 @@
 	import { atlas } from '#lib/state/atlas.svelte.js';
 
 	let haloEl: HTMLDivElement | undefined = $state();
+	let compassEl: SVGGElement | undefined = $state();
+	let rhumbEl: SVGGElement | undefined = $state();
 
 	onMount(() => {
-		if (atlas.reducedMotion || !haloEl) return;
+		if (atlas.reducedMotion) return;
 
 		let haloX = window.innerWidth / 2;
 		let haloY = window.innerHeight / 2;
 		let targetX = haloX;
 		let targetY = haloY;
+		let smoothScroll = window.scrollY;
 		let rafId = 0;
 
 		const onMove = (e: MouseEvent) => {
@@ -19,10 +22,25 @@
 		};
 
 		const tick = () => {
-			if (!haloEl) return;
-			haloX += (targetX - haloX) * 0.14;
-			haloY += (targetY - haloY) * 0.14;
-			haloEl.style.transform = `translate3d(${haloX}px, ${haloY}px, 0)`;
+			if (haloEl) {
+				haloX += (targetX - haloX) * 0.14;
+				haloY += (targetY - haloY) * 0.14;
+				haloEl.style.transform = `translate3d(${haloX}px, ${haloY}px, 0)`;
+			}
+			// Living scroll-driven celestial compass rotation (damped lerp)
+			smoothScroll += (window.scrollY - smoothScroll) * 0.08;
+			if (compassEl) {
+				compassEl.setAttribute(
+					'transform',
+					`translate(1190, 300) rotate(${(smoothScroll * 0.045).toFixed(2)})`
+				);
+			}
+			if (rhumbEl) {
+				rhumbEl.setAttribute(
+					'transform',
+					`rotate(${(-smoothScroll * 0.018).toFixed(2)} 1190 300)`
+				);
+			}
 			rafId = requestAnimationFrame(tick);
 		};
 
@@ -71,8 +89,13 @@
 			</g>
 		</defs>
 
-		<!-- Radiating Portolan Rhumb Lines -->
-		<g stroke="var(--watermark-ink)" stroke-opacity="var(--watermark-opacity)" stroke-width="0.75">
+		<!-- Radiating Portolan Rhumb Lines (slowly counter-rotates with scroll) -->
+		<g
+			bind:this={rhumbEl}
+			stroke="var(--watermark-ink)"
+			stroke-opacity="var(--watermark-opacity)"
+			stroke-width="0.75"
+		>
 			<line x1="1190" y1="300" x2="-100" y2="300" />
 			<line x1="1190" y1="300" x2="1700" y2="300" />
 			<line x1="1190" y1="300" x2="1190" y2="-100" />
@@ -93,8 +116,9 @@
 			<circle cx="1190" cy="300" r="468" stroke-opacity="0.4" />
 		</g>
 
-		<!-- Large 16-Point Compass Rose Watermark -->
+		<!-- Large 16-Point Compass Rose Watermark (rotates smoothly with scroll) -->
 		<g
+			bind:this={compassEl}
 			transform="translate(1190, 300)"
 			stroke="var(--watermark-ink)"
 			fill="var(--watermark-ink)"

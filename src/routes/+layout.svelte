@@ -5,9 +5,22 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	let scrollProgress = $state(0);
 
 	onMount(() => {
 		atlas.init();
+
+		let rafId = 0;
+		const updateProgress = () => {
+			rafId = 0;
+			const doc = document.documentElement;
+			const max = doc.scrollHeight - window.innerHeight;
+			scrollProgress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+		};
+		const onScroll = () => {
+			if (!rafId) rafId = requestAnimationFrame(updateProgress);
+		};
+		updateProgress();
 
 		const onKeydown = (e: KeyboardEvent) => {
 			const target = e.target as HTMLElement | null;
@@ -24,9 +37,24 @@
 			}
 		};
 
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
 		document.addEventListener('keydown', onKeydown);
-		return () => document.removeEventListener('keydown', onKeydown);
+		return () => {
+			if (rafId) cancelAnimationFrame(rafId);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+			document.removeEventListener('keydown', onKeydown);
+		};
 	});
 </script>
+
+<!-- Top Brass Latitude Scroll Progress Hairline -->
+<div class="scroll-progress-track" aria-hidden="true">
+	<div
+		class="scroll-progress-fill"
+		style="transform: scaleX({scrollProgress});"
+	></div>
+</div>
 
 {@render children()}

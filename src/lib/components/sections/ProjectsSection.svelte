@@ -275,7 +275,7 @@
 		/>
 
 		<!-- Thick Old Leather-Bound Field Journal -->
-		<div class="reveal pb-6" {@attach reveal}>
+		<div class="reveal reveal-book pb-6" {@attach reveal}>
 			<div class="book-cover rounded-md p-3 sm:p-4">
 				<!-- Riveted Brass Corner Guards -->
 				<span class="book-corner book-corner-tl" aria-hidden="true"></span>

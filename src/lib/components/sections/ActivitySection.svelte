@@ -98,7 +98,7 @@
 			{/snippet}
 		</SectionHeader>
 
-		<div class="reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10" {@attach reveal}>
+		<div class="reveal reveal-unfurl grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10" {@attach reveal}>
 			<!-- Left: Circular Astrolabe Radial SVG Dial -->
 			<div class="relative flex flex-col items-center lg:col-span-6">
 				{#if hoveredTip}

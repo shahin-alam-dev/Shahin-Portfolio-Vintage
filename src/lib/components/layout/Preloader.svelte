@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { atlas } from '#lib/state/atlas.svelte.js';
 
 	let done = $state(false);
 
 	onMount(() => {
 		const timer = setTimeout(() => {
 			done = true;
-		}, 650);
+			atlas.preloaderDone = true;
+		}, 520);
 		return () => clearTimeout(timer);
 	});
 </script>

@@ -323,7 +323,7 @@
 			{/snippet}
 		</SectionHeader>
 
-		<div class="reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6" {@attach reveal}>
+		<div class="reveal reveal-unfurl grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6" {@attach reveal}>
 			<!-- Left: Borderless Transparent Archipelago Map Floating Directly on Parchment -->
 			<div class="relative flex flex-col lg:col-span-7">
 				<div bind:this={mapWrapEl} class="relative w-full">

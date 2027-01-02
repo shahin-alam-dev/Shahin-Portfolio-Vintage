@@ -4,7 +4,7 @@ export const PROFILE: ProfileConfig = {
 	name: 'Shahin Alam',
 	role: 'Software Engineer',
 	company: 'Techzu',
-	companyLocation: 'Singapore · Remote',
+	companyLocation: 'Singapore',
 	email: 'shahinabrar33@gmail.com',
 	location: 'Narayanganj, Bangladesh',
 	coordinates: '23.62° N, 90.50° E',
