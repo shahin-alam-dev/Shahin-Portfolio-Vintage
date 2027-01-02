@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import SectionHeader from '#lib/components/ui/SectionHeader.svelte';
 	import { PROFILE } from '#lib/data/profile.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
@@ -7,30 +8,84 @@
 	let name = $state('');
 	let email = $state('');
 	let message = $state('');
+	let botcheck = $state(false);
 	let error = $state('');
+	let sending = $state(false);
 	let submitted = $state(false);
 	let stampKey = $state(0);
+	let postmarkDate = $state('JAN 2027');
 
-	function handleSubmit(e: SubmitEvent) {
+	onMount(() => {
+		const now = new Date();
+		const month = now.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+		postmarkDate = `${month} ${now.getFullYear()}`;
+	});
+
+	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
+		if (sending) return;
+
 		const trimmedName = name.trim();
 		const trimmedEmail = email.trim();
 		const trimmedMsg = message.trim();
+		const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
 
-		if (!trimmedName || !trimmedEmail || !trimmedEmail.includes('@') || !trimmedMsg) {
+		if (!trimmedName || !emailOk || !trimmedMsg) {
 			error = 'Please complete your name, a valid email address, and a message.';
 			return;
 		}
+
 		error = '';
-		submitted = true;
-		stampKey += 1;
-		atlas.showToast('Correspondence stamped: DISPATCHED ✓');
+		sending = true;
+
+		try {
+			const res = await fetch('https://api.web3forms.com/submit', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					Accept: 'application/json'
+				},
+				body: JSON.stringify({
+					access_key: PROFILE.web3formsKey,
+					subject: `Portfolio Inquiry from ${trimmedName}`,
+					from_name: `${trimmedName} (via Portfolio)`,
+					name: trimmedName,
+					email: trimmedEmail,
+					message: trimmedMsg,
+					botcheck
+				})
+			});
+
+			const data = (await res.json().catch(() => null)) as {
+				success?: boolean;
+				message?: string;
+			} | null;
+
+			if (res.ok && data?.success) {
+				submitted = true;
+				stampKey += 1;
+				name = '';
+				email = '';
+				message = '';
+				botcheck = false;
+				atlas.showToast('Correspondence delivered: DISPATCHED ✓');
+			} else {
+				error =
+					data?.message ||
+					`Could not send your message right now. Please email ${PROFILE.email} directly.`;
+			}
+		} catch {
+			error = `Network error while sending. Please try again or email ${PROFILE.email} directly.`;
+		} finally {
+			sending = false;
+		}
 	}
 
 	function resetForm() {
 		name = '';
 		email = '';
 		message = '';
+		botcheck = false;
 		error = '';
 		submitted = false;
 	}
@@ -66,6 +121,17 @@
 
 					{#if !submitted}
 						<form class="space-y-6" novalidate onsubmit={handleSubmit}>
+							<!-- Hidden honeypot spam field for Web3Forms -->
+							<input
+								type="checkbox"
+								name="botcheck"
+								bind:checked={botcheck}
+								class="hidden"
+								tabindex="-1"
+								autocomplete="off"
+								aria-hidden="true"
+							/>
+
 							<div>
 								<label
 									for="pc-name"
@@ -75,11 +141,13 @@
 								</label>
 								<input
 									id="pc-name"
+									name="name"
 									type="text"
 									required
+									disabled={sending}
 									bind:value={name}
 									placeholder="Your full name"
-									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full border-0 border-b bg-transparent py-2 text-sm focus:outline-none"
+									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full border-0 border-b bg-transparent py-2 text-sm focus:outline-none disabled:opacity-60"
 								/>
 							</div>
 
@@ -92,11 +160,13 @@
 								</label>
 								<input
 									id="pc-email"
+									name="email"
 									type="email"
 									required
+									disabled={sending}
 									bind:value={email}
 									placeholder="you@example.com"
-									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full border-0 border-b bg-transparent py-2 text-sm focus:outline-none"
+									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full border-0 border-b bg-transparent py-2 text-sm focus:outline-none disabled:opacity-60"
 								/>
 							</div>
 
@@ -109,35 +179,63 @@
 								</label>
 								<textarea
 									id="pc-message"
+									name="message"
 									rows="3"
 									required
+									disabled={sending}
 									bind:value={message}
 									placeholder="Tell me about the role or project..."
-									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full resize-none border-0 border-b bg-transparent py-2 text-sm leading-7 focus:outline-none"
+									class="border-strong text-ink placeholder:text-muted-soft/60 focus:border-accent w-full resize-none border-0 border-b bg-transparent py-2 text-sm leading-7 focus:outline-none disabled:opacity-60"
 									style="background-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, var(--rule-line) 27px, var(--rule-line) 28px);"
 								></textarea>
 							</div>
 
 							{#if error}
-								<p class="font-mono text-xs text-red-700">{error}</p>
+								<p class="font-mono text-xs text-red-700" role="alert">{error}</p>
 							{/if}
 
 							<button
 								type="submit"
-								class="btn-primary inline-flex items-center gap-2 rounded-sm px-6 py-2.5 font-mono text-xs font-medium tracking-wider uppercase"
+								disabled={sending}
+								class="btn-primary inline-flex items-center gap-2 rounded-sm px-6 py-2.5 font-mono text-xs font-medium tracking-wider uppercase disabled:cursor-wait disabled:opacity-75"
 							>
-								<span>Send</span>
-								<span aria-hidden="true">↗</span>
+								{#if sending}
+									<svg
+										class="h-3.5 w-3.5 animate-spin"
+										viewBox="0 0 24 24"
+										fill="none"
+										aria-hidden="true"
+									>
+										<circle
+											cx="12"
+											cy="12"
+											r="9"
+											stroke="currentColor"
+											stroke-opacity="0.3"
+											stroke-width="2.5"
+										/>
+										<path
+											d="M21 12a9 9 0 0 0-9-9"
+											stroke="currentColor"
+											stroke-width="2.5"
+											stroke-linecap="round"
+										/>
+									</svg>
+									<span>Sending...</span>
+								{:else}
+									<span>Send</span>
+									<span aria-hidden="true">↗</span>
+								{/if}
 							</button>
 						</form>
 					{:else}
 						<div class="space-y-4 py-4">
 							<p class="text-ink font-serif text-lg italic">
-								Thank you — your correspondence has been stamped and logged.
+								Thank you — your correspondence has been stamped and delivered.
 							</p>
-							<p class="text-muted text-xs">
-								Note: Connect this form to Formspree, Web3Forms, or EmailJS in production to deliver
-								emails directly to {PROFILE.email}.
+							<p class="text-muted text-xs leading-relaxed">
+								Your message was sent directly to {PROFILE.name}&rsquo;s inbox ({PROFILE.email}). I
+								will get back to you as soon as possible.
 							</p>
 							<button
 								type="button"
@@ -163,7 +261,7 @@
 							<circle cx="110" cy="30" r="24" stroke="currentColor" stroke-width="1.1" />
 							<circle cx="110" cy="30" r="19" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" />
 							<text x="110" y="27" text-anchor="middle" font-family="'IBM Plex Mono'" font-size="5" fill="currentColor">NARAYANGANJ</text>
-							<text x="110" y="36" text-anchor="middle" font-family="'IBM Plex Mono'" font-size="5.8" fill="currentColor">DEC 2026</text>
+							<text x="110" y="36" text-anchor="middle" font-family="'IBM Plex Mono'" font-size="5.8" fill="currentColor">{postmarkDate}</text>
 						</svg>
 
 						<div class="postage-stamp relative z-10 flex h-24 w-20 items-center justify-center p-1.5">

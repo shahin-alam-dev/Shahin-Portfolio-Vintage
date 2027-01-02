@@ -14,6 +14,7 @@ export interface ProfileConfig {
 	linkedinUrl: string;
 	discordUrl: string;
 	discordUsername: string;
+	web3formsKey: string;
 	portraitUrl: string;
 }
 

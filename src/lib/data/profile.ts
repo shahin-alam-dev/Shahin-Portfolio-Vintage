@@ -14,5 +14,6 @@ export const PROFILE: ProfileConfig = {
 	linkedinUrl: 'https://www.linkedin.com/in/shahinaalam/',
 	discordUrl: 'https://discord.com/users/1458076557653446676',
 	discordUsername: 'shahin.alam',
+	web3formsKey: '0b24b3a2-2b7f-4d62-adf7-d1b140d488b9',
 	portraitUrl: '/Shahin-Alam.jpeg'
 };
