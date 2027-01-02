@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { EXPERIENCE } from '#lib/data/experience.js';
 	import { PROFILE } from '#lib/data/profile.js';
+	import { PROJECTS } from '#lib/data/projects.js';
 	import { atlas } from '#lib/state/atlas.svelte.js';
 </script>
 
@@ -79,18 +80,12 @@
 						Selected Projects
 					</h3>
 					<ul class="list-disc space-y-1 pl-5">
-						<li>
-							<strong class="text-ink">MediShine:</strong> Multi-vendor healthcare e-commerce
-							platform with RBAC dashboards, Stripe checkout, and MongoDB analytics.
-						</li>
-						<li>
-							<strong class="text-ink">ShinerLux:</strong> Real estate listing &amp; CRM platform
-							with filterable search and agent inquiry flows.
-						</li>
-						<li>
-							<strong class="text-ink">Shinefix:</strong> On-demand home repair platform with
-							Firebase Auth and real-time booking tracking.
-						</li>
+						{#each PROJECTS as proj (proj.id)}
+							<li>
+								<strong class="text-ink">{proj.title}:</strong>
+								{proj.subtitle} ({proj.stackLabel}) — {proj.highlights[0]?.detail ?? proj.desc}
+							</li>
+						{/each}
 					</ul>
 				</div>
 				<div>

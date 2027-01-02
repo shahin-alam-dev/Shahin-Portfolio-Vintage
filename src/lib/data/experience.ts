@@ -27,15 +27,15 @@ export const EXPERIENCE: ExperienceItem[] = [
 		dates: 'Jan 2026 — Present',
 		duration: '1 yr 1 mo',
 		role: 'Software Engineer',
-		sub: 'Full-time • Full-Stack Engineering & Cloud Infra',
+		sub: 'Full-time • Enterprise ERP & Client-Facing Engineering',
 		company: 'Techzu',
 		location: 'Singapore • Remote',
 		stamp: 'CURRENT ROLE',
 		isCurrent: true,
 		bullets: [
-			'Architecting scalable full-stack software systems remotely with a distributed Singapore engineering team.',
-			'Developing clean, maintainable services across modern TypeScript, Svelte/React, NestJS, PostgreSQL, and Prisma stacks.',
-			'Streamlining deployments and container reliability with Docker, Coolify, Git workflows, and CI/CD pipelines.'
+			'Working end-to-end on an enterprise ERP project remotely with the Singapore engineering team.',
+			'Meeting directly with clients to gather requirements, understand business workflows, and solve real operational problems.',
+			'Implementing clean, reliable full-stack features on time using TypeScript, Svelte/React, NestJS, PostgreSQL, Prisma, Docker, and Coolify.'
 		],
 		stack: ['TypeScript', 'React', 'Svelte', 'NestJS', 'PostgreSQL', 'Prisma', 'Docker', 'Coolify']
 	}

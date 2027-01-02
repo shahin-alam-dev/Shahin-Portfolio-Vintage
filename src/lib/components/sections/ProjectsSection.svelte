@@ -72,11 +72,11 @@
 
 {#snippet leftPage(p: ProjectItem, pageIdx: number, interactive: boolean)}
 	<div
-		class="book-leaf-left border-soft relative flex h-full flex-col justify-between border-b p-6 sm:p-9 lg:border-r lg:border-b-0 lg:p-10"
+		class="book-leaf-left border-soft relative flex h-full min-h-0 flex-col justify-between border-b p-6 sm:p-8 lg:border-r lg:border-b-0 lg:p-8 xl:p-9"
 	>
 		<!-- Running folio header -->
 		<div
-			class="text-muted-soft/80 mb-5 flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] uppercase"
+			class="text-muted-soft/80 mb-3 flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] uppercase"
 		>
 			<span>Atlas of Shipped Systems</span>
 			<span>Pl. {String(pageIdx + 1).padStart(2, '0')}</span>
@@ -101,8 +101,17 @@
 							{p.url}
 						</span>
 					</div>
-					<div class="sepia-preview aspect-[16/10] w-full overflow-hidden">
-						<ProjectMockup projectId={p.id} />
+					<div class="sepia-preview aspect-[16/10] w-full overflow-hidden bg-stone-100">
+						{#if p.image}
+							<img
+								src={p.image}
+								alt="{p.title} screenshot"
+								class="h-full w-full object-cover object-top"
+								loading="lazy"
+							/>
+						{:else}
+							<ProjectMockup projectId={p.id} />
+						{/if}
 					</div>
 				</div>
 			</div>
@@ -113,7 +122,7 @@
 			<div class="text-muted font-mono text-[10px] tracking-wider uppercase">
 				ROLE: {p.role} • YEAR: {p.year} • STACK: {p.stackLabel}
 			</div>
-			<div class="flex flex-wrap items-center justify-center gap-4 font-mono text-xs">
+			<div class="flex min-h-[34px] flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs">
 				<a
 					href={p.liveUrl}
 					target="_blank"
@@ -126,8 +135,18 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					tabindex={interactive ? undefined : -1}
-					class="text-ink hover:text-accent underline underline-offset-4">GitHub ↗</a
+					class="text-ink hover:text-accent underline underline-offset-4"
+					>{p.serverGithubUrl ? 'Client ↗' : 'GitHub ↗'}</a
 				>
+				{#if p.serverGithubUrl}
+					<a
+						href={p.serverGithubUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						tabindex={interactive ? undefined : -1}
+						class="text-ink hover:text-accent underline underline-offset-4">Server ↗</a
+					>
+				{/if}
 				<button
 					type="button"
 					tabindex={interactive ? undefined : -1}
@@ -144,7 +163,7 @@
 {#snippet rightPage(p: ProjectItem, pageIdx: number, interactive: boolean)}
 	{const pageNum = $derived(String(pageIdx + 1).padStart(2, '0'))}
 	{const pageTot = $derived(String(PROJECTS.length).padStart(2, '0'))}
-	<div class="book-leaf-right ruled-page relative flex h-full flex-col justify-between p-6 sm:p-9 lg:p-10">
+	<div class="book-leaf-right ruled-page relative flex h-full min-h-0 flex-col justify-between p-6 sm:p-8 lg:p-8 xl:p-9">
 		<!-- Subtle vertical folio margin rule -->
 		<span
 			class="border-soft pointer-events-none absolute inset-y-0 left-5 hidden border-l opacity-70 sm:block"
@@ -153,20 +172,20 @@
 
 		<div>
 			<div
-				class="text-muted-soft/80 mb-5 flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] uppercase"
+				class="text-muted-soft/80 mb-3 flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] uppercase"
 			>
 				<span>Entry No. {pageNum}</span>
 				<span>Folio {pageNum} / {pageTot}</span>
 			</div>
 
-			<h3 class="text-ink mt-1 font-serif text-3xl font-semibold sm:text-[2.5rem]">{p.title}</h3>
-			<p class="text-muted border-soft mt-1 border-b pb-4 font-serif text-base italic">
+			<h3 class="text-ink mt-0.5 font-serif text-3xl leading-tight font-semibold sm:text-[2.25rem]">{p.title}</h3>
+			<p class="text-muted border-soft mt-1 border-b pb-3 font-serif text-base italic">
 				{p.subtitle}
 			</p>
-			<p class="text-muted mt-4 text-sm leading-relaxed sm:text-[15.5px]">
+			<p class="text-muted mt-3.5 text-sm leading-relaxed">
 				{p.desc}
 			</p>
-			<ul class="mt-6 space-y-3.5">
+			<ul class="mt-4 space-y-2.5">
 				{#each p.highlights as h (h.title)}
 					<li class="flex items-start gap-2.5">
 						<svg
@@ -190,10 +209,21 @@
 					</li>
 				{/each}
 			</ul>
+			{#if p.tools && p.tools.length > 0}
+				<div class="mt-4 flex flex-wrap gap-1.5">
+					{#each p.tools as tool (tool)}
+						<span
+							class="border-soft bg-surface-2/80 text-muted rounded-sm border px-2 py-0.5 font-mono text-[9.5px] tracking-wide"
+						>
+							{tool}
+						</span>
+					{/each}
+				</div>
+			{/if}
 		</div>
 
 		<div
-			class="border-soft mt-8 flex flex-wrap items-center justify-between gap-3 border-t pt-4 font-mono text-xs"
+			class="border-soft mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5 font-mono text-xs"
 		>
 			<button
 				type="button"
@@ -273,7 +303,7 @@
 						</div>
 
 						<!-- Desktop Open 2-Page Book Spread with True 3D Page-Turn Leaf -->
-						<div class="relative hidden grid-cols-2 lg:grid">
+						<div class="relative hidden grid-cols-2 lg:grid lg:h-[600px]">
 							{@render leftPage(PROJECTS[underLeftIdx], underLeftIdx, !isFlipping)}
 							{@render rightPage(PROJECTS[underRightIdx], underRightIdx, !isFlipping)}
 

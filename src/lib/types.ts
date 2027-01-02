@@ -3,6 +3,8 @@ export type ThemeMode = 'light' | 'dark';
 export interface ProfileConfig {
 	name: string;
 	role: string;
+	company: string;
+	companyLocation: string;
 	email: string;
 	location: string;
 	coordinates: string;
@@ -10,6 +12,8 @@ export interface ProfileConfig {
 	githubUsername: string;
 	githubUrl: string;
 	linkedinUrl: string;
+	discordUrl: string;
+	discordUsername: string;
 	portraitUrl: string;
 }
 
@@ -72,6 +76,9 @@ export interface ProjectItem {
 	stackLabel: string;
 	liveUrl: string;
 	githubUrl: string;
+	serverGithubUrl?: string;
+	image?: string;
+	tools?: string[];
 	desc: string;
 	highlights: ProjectHighlight[];
 	arch: ProjectArchitecture;

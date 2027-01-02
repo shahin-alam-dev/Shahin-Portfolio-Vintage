@@ -2,7 +2,9 @@ import type { ProfileConfig } from '#lib/types.js';
 
 export const PROFILE: ProfileConfig = {
 	name: 'Shahin Alam',
-	role: 'Software Engineer II',
+	role: 'Software Engineer',
+	company: 'Techzu',
+	companyLocation: 'Singapore · Remote',
 	email: 'shahinabrar33@gmail.com',
 	location: 'Narayanganj, Bangladesh',
 	coordinates: '23.62° N, 90.50° E',
@@ -10,5 +12,7 @@ export const PROFILE: ProfileConfig = {
 	githubUsername: 'shahin-alam-dev',
 	githubUrl: 'https://github.com/shahin-alam-dev',
 	linkedinUrl: 'https://www.linkedin.com/in/shahinaalam/',
+	discordUrl: 'https://discord.com/users/1458076557653446676',
+	discordUsername: 'shahin.alam',
 	portraitUrl: '/Shahin-Alam.jpeg'
 };
